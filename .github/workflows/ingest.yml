@@ -1,0 +1,42 @@
+name: Daily filings ingest
+
+# Pulls new BSE announcements for the companies in backend/config/companies.json into the
+# production database. Needs repository secrets DATABASE_URL (Postgres with pgvector, e.g.
+# Supabase or Neon). Without that secret the steps are skipped. Re-runs are safe: files already indexed are skipped by checksum.
+on:
+  schedule:
+    - cron: "17 2 * * 1-6"  # 07:47 IST, Monday to Saturday
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days back to look"
+        default: "7"
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      STORE: postgres
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      EMBEDDER: fastembed
+      FASTEMBED_CACHE_PATH: ~/.cache/fastembed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/fastembed
+          key: fastembed-bge-small-en-v1.5
+      - if: env.DATABASE_URL != ''
+        run: pip install -r requirements.txt
+      - if: env.DATABASE_URL != ''
+        run: python -m filinglens.cli -v ingest-bse --days ${{ inputs.days || '7' }} --max-per-company 10
+      - if: env.DATABASE_URL != ''
+        run: python -m filinglens.cli stats

@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+backend/index/
+backend/eval/results/
+backend/data/filings/
+node_modules/
+frontend/.next/
+.DS_Store
+
+# local helpers and logs
+*.bat
+*_log.txt
+backend/scripts/probe_bse.py

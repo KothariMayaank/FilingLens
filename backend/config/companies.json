@@ -1,0 +1,22 @@
+[
+  {"symbol": "RELIANCE", "name": "Reliance Industries Ltd", "bse_code": "500325", "aliases": ["RIL", "Reliance"]},
+  {"symbol": "HDFCBANK", "name": "HDFC Bank Ltd", "bse_code": "500180", "aliases": ["HDFC"]},
+  {"symbol": "BHARTIARTL", "name": "Bharti Airtel Ltd", "bse_code": "532454", "aliases": ["Airtel"]},
+  {"symbol": "SBIN", "name": "State Bank of India", "bse_code": "500112", "aliases": ["SBI"]},
+  {"symbol": "ICICIBANK", "name": "ICICI Bank Ltd", "bse_code": "532174", "aliases": ["ICICI"]},
+  {"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "bse_code": "532540", "aliases": ["TCS"]},
+  {"symbol": "BAJFINANCE", "name": "Bajaj Finance Ltd", "bse_code": "500034", "aliases": ["Bajaj Finance"]},
+  {"symbol": "LT", "name": "Larsen & Toubro Ltd", "bse_code": "500510", "aliases": ["L&T", "Larsen", "Larsen and Toubro"]},
+  {"symbol": "INFY", "name": "Infosys Ltd", "bse_code": "500209", "aliases": ["Infosys"]},
+  {"symbol": "HINDUNILVR", "name": "Hindustan Unilever Ltd", "bse_code": "500696", "aliases": ["HUL"]},
+  {"symbol": "LICI", "name": "Life Insurance Corporation of India", "bse_code": "543526", "aliases": ["LIC"]},
+  {"symbol": "MARUTI", "name": "Maruti Suzuki India Ltd", "bse_code": "532500", "aliases": ["Maruti"]},
+  {"symbol": "SUNPHARMA", "name": "Sun Pharmaceutical Industries Ltd", "bse_code": "524715", "aliases": ["Sun Pharma"]},
+  {"symbol": "M&M", "name": "Mahindra & Mahindra Ltd", "bse_code": "500520", "aliases": ["M&M", "Mahindra and Mahindra", "Mahindra & Mahindra"]},
+  {"symbol": "AXISBANK", "name": "Axis Bank Ltd", "bse_code": "532215", "aliases": ["Axis"]},
+  {"symbol": "KOTAKBANK", "name": "Kotak Mahindra Bank Ltd", "bse_code": "500247", "aliases": ["Kotak"]},
+  {"symbol": "ITC", "name": "ITC Ltd", "bse_code": "500875", "aliases": ["ITC"]},
+  {"symbol": "TITAN", "name": "Titan Company Ltd", "bse_code": "500114", "aliases": ["Titan"]},
+  {"symbol": "HCLTECH", "name": "HCL Technologies Ltd", "bse_code": "532281", "aliases": ["HCL", "HCLTech"]},
+  {"symbol": "NTPC", "name": "NTPC Ltd", "bse_code": "532555", "aliases": ["NTPC"]}
+]

@@ -1,0 +1,15 @@
+[project]
+name = "filinglens"
+version = "0.1.0"
+description = "Cited answers from Indian company filings: hybrid retrieval, page-level citations and an evaluation harness"
+requires-python = ">=3.11"
+
+[project.scripts]
+filinglens = "filinglens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["filinglens*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

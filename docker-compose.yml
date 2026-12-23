@@ -1,0 +1,44 @@
+# Full stack: Postgres + pgvector, the FastAPI backend and the Next.js frontend.
+#   docker compose up --build
+#   docker compose run --rm api python -m filinglens.cli ingest-folder data/demo
+# then open http://localhost:3000
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: filinglens
+      POSTGRES_PASSWORD: filinglens
+      POSTGRES_DB: filinglens
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U filinglens"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      STORE: postgres
+      DATABASE_URL: postgresql://filinglens:filinglens@db:5432/filinglens
+      CORS_ORIGINS: http://localhost:3000
+    ports: ["8000:8000"]
+    volumes: [models:/models]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        API_URL: http://api:8000
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  models:
